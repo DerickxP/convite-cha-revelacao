@@ -29,7 +29,7 @@ def main(caminho):
         for nome in nomes:
             link = SITE + '?convidado=' + urllib.parse.quote(nome)
             w.writerow([nome, link])
-            txt.write(MENSAGEM.format(nome=nome.split()[0], link=link) + '\n\n' + '-' * 40 + '\n\n')
+            txt.write(MENSAGEM.format(nome=nome, link=link) + '\n\n' + '-' * 40 + '\n\n')
     print(f'{len(nomes)} links gerados em links.csv e links.txt')
 
 if __name__ == '__main__':
