@@ -653,7 +653,7 @@
     const f = $('#form-rsvp').elements;
     const textos = {
       sim: ['🥳', 'Oba! Que alegria!', `Te esperamos ${fmt({ weekday: 'long' })}, ${fmt({ day: 'numeric', month: 'long' })}, às ${horaTexto()}.`, 'Confirmar presença'],
-      nao: ['😢', 'Que pena!', 'Vamos sentir sua falta. Se quiser, deixe um recadinho 💕', 'Enviar resposta'],
+      nao: ['😢', 'Que pena!', secaoAtiva('recados') ? 'Vamos sentir sua falta. Se quiser, deixe um recadinho 💕' : 'Vamos sentir sua falta 💕', 'Enviar resposta'],
       recado: ['💌', 'Recadinho para os papais', 'Ele vai aparecer no mural do convite.', 'Enviar recadinho'],
     }[modo];
     $('#rsvp-emoji').textContent = textos[0];
@@ -662,7 +662,7 @@
     $('#rsvp-enviar').textContent = textos[3];
     $('#rsvp-campo-nome').hidden = modo === 'recado';
     $('#rsvp-contadores').hidden = modo !== 'sim';
-    $('#rsvp-campo-recado').hidden = modo === 'sim';
+    $('#rsvp-campo-recado').hidden = modo === 'sim' || !secaoAtiva('recados');
     $('#rsvp-erro').textContent = '';
     f.nome.classList.remove('invalido');
 
@@ -735,6 +735,8 @@
           if (modo === 'sim') {
             confete();
             toast(`Presença confirmada! Te esperamos, ${primeiroNome(dados.nome)} 🎉`);
+            // Confirmou? Já leva para a lista de presentes (o confete continua caindo por cima).
+            if (secaoAtiva('presentes')) setTimeout(() => irPara('presentes'), 1200);
           } else if (modo === 'recado') {
             toast('Recadinho enviado! Os papais vão amar 💕');
           } else {
@@ -839,7 +841,9 @@
       $('#pix-texto').textContent = C.pix.texto || '';
       $('#pix-tipo').textContent = C.pix.tipo ? `Chave (${C.pix.tipo})` : 'Chave';
       $('#pix-chave').textContent = C.pix.chave;
-      $('#pix-titular').textContent = [C.pix.titular, C.pix.banco].filter(Boolean).join(' · ');
+      const titular = [C.pix.titular, C.pix.banco].filter(Boolean).join(' · ');
+      $('#pix-titular').textContent = titular;
+      $('#pix-titular').hidden = !titular;
       $('#btn-copiar-pix').addEventListener('click', async () => {
         const ok = await copiar(C.pix.chave);
         toast(ok ? 'Chave Pix copiada! Obrigado pelo carinho 💕' : 'Não deu para copiar. Selecione a chave e copie manualmente.', !ok);

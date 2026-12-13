@@ -22,23 +22,24 @@ window.CONVITE = {
 
   // ---------- Quando ----------
   // Formato: AAAA-MM-DDTHH:MM:SS-03:00  (o -03:00 é o fuso de Brasília)
-  data: '2027-01-10T10:00:00-03:00',
+  data: '2027-01-10T11:00:00-03:00',
   duracaoHoras: 4,
   fuso: 'America/Sao_Paulo',
   confirmarAte: '2027-01-03', // prazo para confirmar presença ('' para ocultar)
 
   // ---------- Onde ----------
   local: {
-    nome: 'Espaço Jardim Encantado',
-    endereco: 'Rua das Flores, 123 - Jardim Primavera, São Paulo - SP',
-    complemento: 'Estacionamento no local',
+    // nome: aparece em destaque. Se o lugar tiver nome (salão, sítio, casa de alguém),
+    // coloque aqui e deixe o endereço completo em 'endereco'.
+    nome: 'Rua Paris, 3416',
+    endereco: 'Cuités, Campina Grande - PB',
+    complemento: '', // ex.: 'Estacionamento no local' ('' para ocultar)
     busca: '', // texto para o mapa; se vazio, usa "nome, endereço"
   },
 
   // Tela "Informações importantes": um item por linha
   informacoes: [
     'Venha de branco, bege ou off white.',
-    'A revelação acontece às 11h, não se atrase!',
   ],
 
   // WhatsApp dos papais: só números, com 55 + DDD
@@ -46,10 +47,10 @@ window.CONVITE = {
 
   // ---------- Pix ----------
   pix: {
-    chave: 'anaepedro@email.com',
-    tipo: 'E-mail',
-    titular: 'Ana Silva',
-    banco: 'Nubank',
+    chave: '2cfa4285-1ed0-4c25-a1f8-6a52a8fbf80f',
+    tipo: 'aleatória', // aparece como "Chave (aleatória)"
+    titular: '', // nome que aparece para quem for pagar ('' para ocultar)
+    banco: '', // ex.: 'Nubank' ('' para ocultar)
     texto: 'Prefere contribuir com qualquer valor? Ficaremos muito felizes!',
   },
 
