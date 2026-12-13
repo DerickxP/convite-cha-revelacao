@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Gera a imagem de prévia (1200x630) que aparece quando o link é enviado no WhatsApp.
+     Veja no README como transformar esta página em assets/og-image.png -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Josefin+Sans:wght@300&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      position: relative;
+      font-family: 'Quicksand', sans-serif; color: #7a6756;
+      background: radial-gradient(circle at 50% 40%, #fffdf9 0%, #fbf8f2 60%, #f3ece0 100%);
+    }
+    .nuvem { position: absolute; width: 200px; opacity: .9; }
+    .arte { position: absolute; left: 110px; top: 16px; width: 400px; height: 600px; object-fit: contain; }
+    .texto { position: absolute; left: 560px; top: 0; width: 560px; height: 630px; display: grid; align-content: center; text-align: center; gap: 4px; }
+    .nomes { font-family: 'Parisienne', cursive; font-size: 54px; line-height: 1; color: #a3917f; }
+    .nomes small { font-size: 34px; margin: 0 18px; }
+    .baby { font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 120px; letter-spacing: .22em; line-height: 1; color: #c4ae8a; margin-left: .22em; }
+    .pre { font-size: 24px; letter-spacing: .14em; color: #a3917f; margin-top: 6px; }
+    h1 { margin: 0; font-family: 'Parisienne', cursive; font-weight: 400; font-size: 86px; line-height: 1.1; color: #7a6756; }
+    .data { margin-top: 12px; font-size: 26px; font-weight: 600; color: #a3917f; letter-spacing: .06em; }
+    .pais { margin-top: 4px; font-family: 'Parisienne', cursive; font-size: 40px; color: #7a6756; white-space: nowrap; }
+    .estrela { position: absolute; width: 18px; height: 18px; fill: #d9ccb6; }
+  </style>
+</head>
+<body>
+  <img class="nuvem" src="../assets/nuvem.png" style="left:-30px;top:-10px" alt="">
+  <img class="nuvem" src="../assets/nuvem.png" style="right:-40px;top:30px;width:170px" alt="">
+  <img class="nuvem" src="../assets/nuvem.png" style="left:380px;bottom:-30px;width:180px" alt="">
+  <img class="nuvem" src="../assets/nuvem.png" style="right:60px;bottom:-20px;width:150px" alt="">
+  <svg class="estrela" style="left:60px;top:300px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+  <svg class="estrela" style="right:120px;top:120px;width:14px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+  <svg class="estrela" style="right:80px;bottom:150px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+
+  <img class="arte" id="arte" src="../assets/ursinho-baloes.png" alt="">
+  <div class="texto">
+    <div class="nomes"><span id="menina">Menina</span><small>ou</small><span id="menino">Menino</span></div>
+    <div class="baby">BABY</div>
+    <div class="pre">CONVIDAMOS VOCÊ PARA O</div>
+    <h1 id="titulo">Chá Revelação</h1>
+    <div class="data" id="data"></div>
+    <div class="pais" id="pais"></div>
+  </div>
+  <script src="../js/config.js"></script>
+  <script>
+    const C = window.CONVITE;
+    const d = new Date(C.data);
+    const f = (o) => new Intl.DateTimeFormat('pt-BR', { timeZone: C.fuso, ...o }).format(d);
+    const m = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    document.getElementById('titulo').textContent = C.titulo;
+    document.getElementById('menina').textContent = (C.nomes && C.nomes.menina) || 'Menina';
+    document.getElementById('menino').textContent = (C.nomes && C.nomes.menino) || 'Menino';
+    if (C.ilustracao) document.getElementById('arte').src = '../' + C.ilustracao;
+    document.getElementById('data').textContent = `${m(f({ weekday: 'long' }).replace('-feira', ''))}, ${f({ day: 'numeric', month: 'long' })} · ${f({ hour: 'numeric' })}h`;
+    document.getElementById('pais').textContent = `com carinho, ${C.pais}`;
+  </script>
+</body>
+</html>

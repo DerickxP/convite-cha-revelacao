@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chá Revelação · Quem sou eu?</title>
+  <meta name="description" content="Você está convidado(a) para o nosso Chá Revelação! Toque para abrir o convite.">
+  <meta name="theme-color" content="#fbf8f2">
+
+  <!-- Prévia no WhatsApp/Instagram. Depois de publicar, troque pelo endereço completo
+       da imagem, ex.: https://seusite.netlify.app/assets/og-image.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chá Revelação · Quem sou eu?">
+  <meta property="og:description" content="Você está convidado(a)! Toque para abrir o convite 💌">
+  <meta property="og:url" content="https://derickxp.github.io/convite-cha-revelacao/">
+  <meta property="og:image" content="https://derickxp.github.io/convite-cha-revelacao/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ursinho-baloes.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Josefin+Sans:wght@300;400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261213c">
+</head>
+<body class="na-capa">
+
+  <!-- Desenhos reutilizados -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="estrela" viewBox="0 0 24 24">
+        <path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/>
+      </symbol>
+      <symbol id="gravata" viewBox="0 0 64 40">
+        <path d="M5 5 27 15v10L5 35Q0 20 5 5Zm54 0L37 15v10l22 10q5-15 0-30Z"/>
+        <rect x="25" y="12" width="14" height="16" rx="5"/>
+      </symbol>
+      <symbol id="laco" viewBox="0 0 64 50">
+        <path d="M32 21C22 4 3 2 3 15s18 14 29 7Zm0 0C42 4 61 2 61 15s-18 14-29 7Z"/>
+        <path d="M28 24 18 46l8-3 5 6Zm8 0 10 22-8-3-5 6Z"/>
+        <circle cx="32" cy="21" r="6.5"/>
+      </symbol>
+      <!-- mãozinha de "toque aqui" nos ícones -->
+      <symbol id="toque" viewBox="0 0 24 24">
+        <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v1.5m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.6a6 6 0 0 1-4.7-2.3L4.4 15.6a1.6 1.6 0 0 1 2.4-2.1L9 15"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Céu: nuvens e estrelinhas -->
+  <div class="ceu" aria-hidden="true">
+    <img class="nuvem n1" src="assets/nuvem.webp" alt="">
+    <img class="nuvem n2" src="assets/nuvem.webp" alt="">
+    <img class="nuvem n3" src="assets/nuvem.webp" alt="">
+    <img class="nuvem n4" src="assets/nuvem.webp" alt="">
+    <img class="nuvem n5" src="assets/nuvem.webp" alt="">
+    <img class="nuvem n6" src="assets/nuvem.webp" alt="">
+    <svg class="estrela e1"><use href="#estrela"/></svg>
+    <svg class="estrela e2"><use href="#estrela"/></svg>
+    <svg class="estrela e3"><use href="#estrela"/></svg>
+    <svg class="estrela e4"><use href="#estrela"/></svg>
+    <svg class="estrela e5"><use href="#estrela"/></svg>
+    <svg class="estrela e6"><use href="#estrela"/></svg>
+    <svg class="estrela e7"><use href="#estrela"/></svg>
+    <svg class="estrela e8"><use href="#estrela"/></svg>
+  </div>
+
+  <canvas id="confete" aria-hidden="true"></canvas>
+  <button id="btn-musica" class="btn-musica" type="button" aria-label="Pausar música" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  </button>
+
+  <main class="convite">
+
+    <!-- ============ TOPO (fica em todas as telas) ============ -->
+    <header class="cabecalho" id="cabecalho">
+      <div class="cab-arte"><img id="ilustracao" src="assets/ursinho-baloes.webp" alt="Ursinho segurando balões"></div>
+      <p class="cab-nomes">
+        <span class="cab-nome" id="nome-menina">Menina</span>
+        <span class="cab-ou" id="cab-ou">ou</span>
+        <span class="cab-nome" id="nome-menino">Menino</span>
+      </p>
+      <p class="cab-baby" aria-label="Baby"><span>BA</span><span class="cab-vao"></span><span>BY</span></p>
+      <p class="cab-quem" id="cab-quem">Quem sou eu?</p>
+    </header>
+
+    <!-- ============ CAPA ============ -->
+    <section class="tela" id="tela-capa" data-tela="capa">
+      <p class="convidamos" data-convidamos>Convidamos você para o</p>
+      <h1 class="titulo-script" data-c="titulo">Chá Revelação</h1>
+      <button class="envelope" id="envelope" type="button" aria-label="Abrir o convite">
+        <span class="env-fundo"></span>
+        <span class="env-carta"></span>
+        <span class="env-frente"></span>
+        <span class="env-aba"></span>
+        <span class="env-selo" id="env-selo" aria-hidden="true"><span>Clique<br>aqui!</span></span>
+      </button>
+      <p class="dica">Clique no envelope</p>
+    </section>
+
+    <!-- ============ TELA PRINCIPAL ============ -->
+    <section class="tela" id="tela-inicio" data-tela="inicio" hidden>
+      <p class="convidamos" data-convidamos>Convidamos você para o</p>
+      <h1 class="titulo-script" data-c="titulo">Chá Revelação</h1>
+
+      <div class="data" aria-label="Data do evento" id="data-evento">
+        <span class="data-lado" id="data-mes">Julho</span>
+        <span class="data-centro">
+          <svg class="data-arco" viewBox="0 0 120 34" aria-hidden="true">
+            <path id="arco-semana" d="M14 32 Q60 4 106 32" fill="none"/>
+            <text><textPath href="#arco-semana" startOffset="50%" text-anchor="middle" id="data-semana">Domingo</textPath></text>
+          </svg>
+          <strong id="data-dia">26</strong>
+        </span>
+        <span class="data-lado" id="data-hora">às 11h00</span>
+      </div>
+
+      <p class="mensagem" data-c="mensagem"></p>
+
+      <nav class="icones" aria-label="Opções do convite">
+        <a class="icone" href="#presenca" data-ir="presenca" data-secao="presenca">
+          <span class="icone-bola">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 2-1 3.8-2.3 5.4"/><circle cx="17.4" cy="17.6" r="3.6" class="cheio"/><path d="m15.9 17.6 1 1 1.9-2" class="traco-claro"/></svg>
+            <svg class="icone-toque" aria-hidden="true"><use href="#toque"/></svg>
+          </span>
+          <span class="icone-rotulo">Confirmar Presença</span>
+        </a>
+        <a class="icone" href="#local" data-ir="local" data-secao="local">
+          <span class="icone-bola">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.3-7-11.5a7 7 0 0 1 14 0c0 5.2-7 11.5-7 11.5Z"/><path d="M9.3 10.6 12 8.4l2.7 2.2v2.7H9.3Z" class="cheio"/></svg>
+            <svg class="icone-toque" aria-hidden="true"><use href="#toque"/></svg>
+          </span>
+          <span class="icone-rotulo">Acessar Localização</span>
+        </a>
+        <a class="icone" href="#presentes" data-ir="presentes" data-secao="presentes">
+          <span class="icone-bola">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5.5 12.5v8h13v-8M12 8v12.5M12 8S10.5 3.5 8 4.5 9 8 12 8Zm0 0s1.5-4.5 4-3.5S15 8 12 8Z"/></svg>
+            <svg class="icone-toque" aria-hidden="true"><use href="#toque"/></svg>
+          </span>
+          <span class="icone-rotulo">Sugestões de Presentes</span>
+        </a>
+        <a class="icone" href="#palpite" data-ir="palpite" data-secao="palpite">
+          <span class="icone-bola">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 8.4a3.5 3.5 0 1 1 5 3.2c-1 .5-1.6 1.3-1.6 2.4v.8"/><circle cx="12" cy="18.6" r="1.1" class="cheio"/></svg>
+            <svg class="icone-toque" aria-hidden="true"><use href="#toque"/></svg>
+          </span>
+          <span class="icone-rotulo">Dar meu Palpite</span>
+        </a>
+        <a class="icone" href="#info" data-ir="info" data-secao="info">
+          <span class="icone-bola">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12.4" cy="5.6" r="1.6" class="cheio"/><path d="M10 10h3l-1.6 8.4c-.2 1 .9 1.4 1.6.7l1-1"/></svg>
+            <svg class="icone-toque" aria-hidden="true"><use href="#toque"/></svg>
+          </span>
+          <span class="icone-rotulo">Informações Importantes</span>
+        </a>
+      </nav>
+      <p class="dica">Clique nos ícones para interagir</p>
+
+      <p class="versiculo" id="versiculo" hidden></p>
+    </section>
+
+    <!-- ============ PRESENÇA ============ -->
+    <section class="tela" id="tela-presenca" data-tela="presenca" hidden>
+      <h2 class="titulo-script" data-digitar>Confirmar presença</h2>
+      <div class="tela-corpo">
+        <div class="presenca-acoes" id="presenca-acoes">
+          <button class="botao botao-grande botao-brilho" type="button" data-rsvp="sim">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
+            Confirmar presença
+          </button>
+          <button class="botao botao-grande botao-contorno" type="button" data-rsvp="nao">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9.5 9.5 5 5m0-5-5 5"/></svg>
+            Não poderei ir
+          </button>
+          <p class="texto-suave pequeno" id="presenca-prazo" hidden></p>
+        </div>
+
+        <div class="presenca-resposta" id="presenca-resposta" hidden>
+          <p class="selo-resposta" id="selo-resposta"></p>
+          <p class="texto-suave" id="resposta-info"></p>
+          <div class="links-resposta">
+            <button class="link-suave" type="button" data-recado>Deixar recadinho</button>
+            <span aria-hidden="true">·</span>
+            <button class="link-suave" type="button" id="btn-alterar-presenca">Alterar resposta</button>
+          </div>
+        </div>
+
+        <div class="mural" id="mural" data-secao="recados">
+          <h3 class="subtitulo-script">Recadinhos</h3>
+          <div class="recados" id="lista-recados" aria-live="polite"></div>
+        </div>
+      </div>
+      <button class="voltar" type="button" data-voltar><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><small>Voltar</small></button>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section class="tela" id="tela-local" data-tela="local" hidden>
+      <h2 class="titulo-script" data-digitar>Localização</h2>
+      <div class="tela-corpo">
+        <p class="local-nome" data-c="local.nome"></p>
+        <p class="texto-suave" data-c="local.endereco"></p>
+        <p class="texto-suave pequeno" data-c="local.complemento"></p>
+        <p class="local-quando" id="local-quando"></p>
+        <div class="mapa" id="mapa"></div>
+        <div class="botoes">
+          <a class="botao" id="btn-maps" target="_blank" rel="noopener">Google Maps</a>
+          <a class="botao" id="btn-waze" target="_blank" rel="noopener">Waze</a>
+        </div>
+        <div class="botoes">
+          <a class="botao botao-contorno" id="btn-agenda-google" target="_blank" rel="noopener">+ Agenda Google</a>
+          <a class="botao botao-contorno" id="btn-agenda-ics" download="cha-revelacao.ics">+ Agenda iPhone</a>
+        </div>
+      </div>
+      <button class="voltar" type="button" data-voltar><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><small>Voltar</small></button>
+    </section>
+
+    <!-- ============ PRESENTES ============ -->
+    <section class="tela" id="tela-presentes" data-tela="presentes" hidden>
+      <h2 class="titulo-script" data-digitar>Sugestões de presentes</h2>
+      <div class="tela-corpo">
+        <div class="fraldas" id="fraldas" data-secao="fraldas">
+          <p class="fralda-destaque" id="fralda-destaque"></p>
+          <p class="texto-suave pequeno" id="fraldas-texto"></p>
+          <div class="fraldas-tabela" id="fraldas-tabela"></div>
+        </div>
+
+        <p class="texto-suave">Se quiser escolher um presente da lista, toque nele. Assim ninguém leva repetido.</p>
+        <div class="grade-presentes" id="lista-presentes" aria-live="polite"></div>
+
+        <div class="pix" id="pix" data-secao="pix">
+          <h3 class="subtitulo-script">Presente via Pix</h3>
+          <p class="texto-suave" id="pix-texto"></p>
+          <div class="pix-chave">
+            <small id="pix-tipo">Chave</small>
+            <code id="pix-chave"></code>
+          </div>
+          <p class="texto-suave pequeno" id="pix-titular"></p>
+          <button class="botao botao-grande" type="button" id="btn-copiar-pix">Copiar chave Pix</button>
+        </div>
+      </div>
+      <button class="voltar" type="button" data-voltar><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><small>Voltar</small></button>
+    </section>
+
+    <!-- ============ PALPITE ============ -->
+    <section class="tela" id="tela-palpite" data-tela="palpite" hidden>
+      <h2 class="titulo-script" data-digitar>Menino ou menina?</h2>
+      <div class="tela-corpo">
+        <p class="texto-suave" id="palpite-texto">Qual é o seu palpite? Escolha seu time e veja como está a votação.</p>
+        <div class="palpite-opcoes" id="palpite-opcoes">
+          <button class="palpite-btn menina" type="button" data-palpite="menina">
+            <svg aria-hidden="true"><use href="#laco"/></svg>
+            <span>Menina</span>
+          </button>
+          <span class="palpite-vs">ou</span>
+          <button class="palpite-btn menino" type="button" data-palpite="menino">
+            <svg aria-hidden="true"><use href="#gravata"/></svg>
+            <span>Menino</span>
+          </button>
+        </div>
+
+        <div class="palpite-resultado" id="palpite-resultado" hidden>
+          <div class="placar">
+            <span class="placar-rosa"><strong id="pct-menina">0%</strong> Menina</span>
+            <span class="placar-azul">Menino <strong id="pct-menino">0%</strong></span>
+          </div>
+          <div class="cabo" role="img" id="cabo" aria-label="Resultado dos palpites">
+            <span class="cabo-rosa" id="cabo-rosa"></span><span class="cabo-azul" id="cabo-azul"></span>
+          </div>
+          <p class="texto-suave pequeno" id="palpite-total"></p>
+          <p class="palpite-meu" id="palpite-meu"></p>
+        </div>
+      </div>
+      <button class="voltar" type="button" data-voltar><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><small>Voltar</small></button>
+    </section>
+
+    <!-- ============ INFORMAÇÕES ============ -->
+    <section class="tela" id="tela-info" data-tela="info" hidden>
+      <h2 class="titulo-script" data-digitar>Informações importantes</h2>
+      <div class="tela-corpo">
+        <ul class="lista-info" id="lista-info"></ul>
+        <p class="contagem" id="contagem" data-secao="contagem" hidden></p>
+        <p class="assinatura">com carinho, <span data-c="pais"></span></p>
+        <a class="botao botao-contorno" id="btn-whats" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.3A8.2 8.2 0 1 1 20 11.6Z"/><path d="M9 8.5c0 3.5 2.6 6.4 6.3 6.8l1-1.6-2-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-2Z"/></svg>
+          Falar com os papais
+        </a>
+      </div>
+      <button class="voltar" type="button" data-voltar><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><small>Voltar</small></button>
+    </section>
+  </main>
+
+  <!-- ============ JANELINHA DA PRESENÇA ============ -->
+  <dialog id="modal-rsvp" class="modal" aria-labelledby="rsvp-titulo">
+    <form id="form-rsvp" class="modal-corpo" novalidate>
+      <div class="modal-emoji" id="rsvp-emoji" aria-hidden="true">🥳</div>
+      <h3 id="rsvp-titulo"></h3>
+      <p class="modal-desc" id="rsvp-desc"></p>
+      <label class="campo" id="rsvp-campo-nome">
+        <span>Seu nome</span>
+        <input name="nome" required maxlength="80" autocomplete="name" placeholder="Como a família te conhece">
+      </label>
+      <div class="contadores" id="rsvp-contadores">
+        <div class="contador">
+          <span>Adultos <small>(com você)</small></span>
+          <div class="stepper">
+            <button type="button" data-passo="-1" aria-label="Menos adultos">−</button>
+            <input name="adultos" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Adultos">
+            <button type="button" data-passo="1" aria-label="Mais adultos">+</button>
+          </div>
+        </div>
+        <div class="contador">
+          <span>Crianças</span>
+          <div class="stepper">
+            <button type="button" data-passo="-1" aria-label="Menos crianças">−</button>
+            <input name="criancas" type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="Crianças">
+            <button type="button" data-passo="1" aria-label="Mais crianças">+</button>
+          </div>
+        </div>
+      </div>
+      <label class="campo" id="rsvp-campo-recado">
+        <span>Recadinho para os papais <small>(opcional, aparece no mural)</small></span>
+        <textarea name="recado" rows="3" maxlength="400" placeholder="Deixe uma mensagem carinhosa 💕"></textarea>
+      </label>
+      <p class="form-erro" id="rsvp-erro" role="alert"></p>
+      <div class="botoes">
+        <button class="botao botao-contorno" type="button" data-fechar>Voltar</button>
+        <button class="botao" type="submit" id="rsvp-enviar">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ JANELINHA DO PRESENTE ============ -->
+  <dialog id="modal-presente" class="modal" aria-labelledby="modal-titulo">
+    <form id="form-presente" class="modal-corpo" novalidate>
+      <div class="modal-emoji" id="modal-emoji" aria-hidden="true"></div>
+      <h3 id="modal-titulo"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <a class="modal-link" id="modal-link" target="_blank" rel="noopener" hidden>Ver sugestão de modelo ↗</a>
+      <label class="campo">
+        <span>Seu nome</span>
+        <input name="nome" required maxlength="80" autocomplete="name">
+      </label>
+      <p class="form-erro" id="modal-erro" role="alert"></p>
+      <div class="botoes">
+        <button class="botao botao-contorno" type="button" data-fechar>Voltar</button>
+        <button class="botao" type="submit">Vou dar este 💝</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=20261213c"></script>
+  <script src="js/app.js?v=20261213c"></script>
+</body>
+</html>

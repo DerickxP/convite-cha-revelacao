@@ -1,0 +1,156 @@
+# 💌 Convite Digital: Chá Revelação
+
+Convite interativo em formato de site (um link para mandar no WhatsApp), com:
+
+- **Capa com envelope e selo de cera** que abre ao toque (e música opcional)
+- **Topo com ursinho em aquarela, os nomes pensados e "BABY"**, igual nos convites de papelaria
+- **Link personalizado por convidado**: `?convidado=Tia Maria`
+- **Contagem regressiva**
+- **Local** com mapa, botões do Google Maps e Waze, e **adicionar à agenda** (Google e iPhone)
+- **Dica de traje** (azul ou rosa, conforme o palpite)
+- **Palpite "Time Menino × Time Menina"** com placar ao vivo
+- **Tela principal com 5 ícones**: Confirmar Presença, Localização, Sugestões de Presentes, Palpite e Informações. Cada um abre uma tela própria com botão "Voltar"
+- **Confirmar presença em 2 toques** (nome + quantas pessoas). Com link personalizado, o nome já vem preenchido
+- **Recadinho opcional** para os papais, depois de confirmar
+- **Lista de presentes com reserva**: quando alguém escolhe, o item é marcado e não se repete
+- **Fralda pela inicial do nome**
+- **Pix** com botão de copiar a chave
+- **Mural de recadinhos**
+- **Modo revelação**: depois do chá, o convite passa a mostrar "É menina! 💗" com confete
+
+Todas as respostas vão para uma **planilha do Google Sheets** sua, com uma aba de resumo
+(total de pessoas, quem vem, quem não vem, quem vai dar qual presente, placar dos palpites).
+
+Não tem mensalidade nem servidor: o site é estático (HTML/CSS/JS) e o "backend" é um Google Apps Script gratuito.
+
+```
+index.html            → estrutura do convite
+css/style.css         → visual (cores nas variáveis do topo)
+js/config.js          → ⭐ TODOS os dados do evento: edite só este
+js/app.js             → lógica (não precisa mexer)
+apps-script/Codigo.gs → código que vai na planilha do Google
+assets/               → favicon, imagem de prévia, música
+ferramentas/og-image.html → gera a imagem de prévia do WhatsApp
+```
+
+---
+
+## 1. Ver o convite no seu computador
+
+```bash
+cd Convite_Baby
+python3 -m http.server 8000
+```
+
+Abra <http://localhost:8000> (no celular: use o modo responsivo do navegador, `F12` → ícone de celular).
+
+> Sem a planilha configurada, o convite roda em **modo demonstração**: tudo funciona,
+> mas as respostas ficam salvas só no seu navegador. Para zerar, abra o console (`F12`)
+> e rode `localStorage.clear()`.
+
+## 2. Personalizar
+
+Edite **`js/config.js`**: nomes dos pais, **nomes pensados para o bebê** (`nomes: { menina, menino }`, aparecem no topo
+como "Alice ou Théo"), data, endereço, WhatsApp, Pix, tabela de fraldas, lista de presentes, a lista de
+**informações importantes** e o **versículo** do rodapé.
+
+- **Ilustração do topo**: `assets/ursinho-baloes.webp` (aquarela gerada por IA, com fundo transparente; há também a versão `.png`). Pode trocar
+  por outra arte PNG com fundo transparente em `ilustracao`. As nuvens são `assets/nuvem.webp`.
+
+- **Data**: use o formato `'2027-02-20T15:00:00-03:00'` (o `-03:00` é o horário de Brasília).
+- **Presentes**: cada item tem `id` (único, sem espaços), `emoji`, `nome`, `descricao`, `quantidade`
+  e, se quiser, `link` (sugestão de loja). **Não mude o `id` depois de publicar**, porque é ele que liga a reserva ao item.
+- **Seções**: em `secoes`, coloque `false` no que não quiser mostrar.
+- **Cores**: no topo do `css/style.css` (`--azul`, `--rosa`, `--ouro`...).
+- **Música**: coloque um `.mp3` em `assets/` e informe em `musica: 'assets/musica.mp3'`.
+  Ela começa a tocar quando o envelope é aberto (o navegador só deixa tocar depois de um toque).
+  Use uma música que você tenha direito de usar.
+
+## 3. Ligar a planilha do Google (confirmações, presentes e palpites)
+
+1. Crie uma planilha nova em <https://sheets.new> (ex.: "Chá Revelação – Respostas").
+2. Menu **Extensões → Apps Script**.
+3. Apague o que estiver lá e cole todo o conteúdo de `apps-script/Codigo.gs`. Salve (💾).
+4. No topo, selecione a função **`configurar`** e clique em **Executar**.
+   O Google vai pedir autorização: *Revisar permissões → sua conta → Avançado → Acessar projeto (não seguro) → Permitir*.
+   (Esse aviso aparece porque o script é seu e não foi verificado pelo Google. É normal.)
+   Isso cria as abas **Resumo**, **Confirmações**, **Presentes** e **Palpites**.
+5. Clique em **Implantar → Nova implantação** → engrenagem → **App da Web**:
+   - *Executar como*: **Eu**
+   - *Quem pode acessar*: **Qualquer pessoa**
+6. Copie a **URL do app da Web** (termina em `/exec`) e cole em `apiUrl` no `js/config.js`.
+
+Pronto: as respostas passam a cair na planilha.
+
+> **Alterou o `Codigo.gs` depois?** Vá em *Implantar → Gerenciar implantações → ✏️ → Versão: Nova versão → Implantar*.
+> A URL continua a mesma.
+
+**O que fica público e o que fica só na planilha:** o convite mostra só o placar dos palpites, quantos
+de cada presente já foram escolhidos e os recados (nome + mensagem). Telefone, acompanhantes e
+quem escolheu cada presente aparecem **só na planilha**.
+
+## 4. Publicar (de graça)
+
+Escolha uma opção:
+
+**Netlify Drop (mais fácil, sem conta de programador)**
+1. Acesse <https://app.netlify.com/drop>.
+2. Arraste a pasta `Convite_Baby` inteira.
+3. Ele gera um link do tipo `https://nome-aleatorio.netlify.app`. Dá para trocar o nome em *Site settings*.
+
+**GitHub Pages**
+1. Crie um repositório e envie os arquivos.
+2. *Settings → Pages → Branch: main / root*.
+3. Link: `https://seu-usuario.github.io/nome-do-repo/`.
+
+**Vercel**: `npx vercel` dentro da pasta.
+
+## 5. Prévia bonita no WhatsApp
+
+Quando você manda o link, o WhatsApp mostra a imagem `assets/og-image.png`. Para isso funcionar:
+
+1. No `index.html`, troque `content="assets/og-image.png"` pelo **endereço completo**, por exemplo:
+   `content="https://cha-revelacao-ana-pedro.netlify.app/assets/og-image.png"`
+2. Publique de novo.
+
+Para **gerar a imagem de novo** com seus nomes e data (depois de editar o `config.js`), com o servidor do passo 1 rodando:
+
+```bash
+chromium --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 \
+  --screenshot=assets/og-image.png http://localhost:8000/ferramentas/og-image.html
+```
+
+(No Windows/Mac dá para abrir `http://localhost:8000/ferramentas/og-image.html` no Chrome,
+ajustar a janela para 1200×630 e tirar um print.)
+
+> O WhatsApp guarda a prévia em cache. Se trocou a imagem, teste com `?v=2` no fim do link.
+
+## 6. Convite com o nome de cada convidado
+
+Acrescente `?convidado=` ao link:
+
+```
+https://seu-convite.netlify.app/?convidado=Tia%20Maria
+https://seu-convite.netlify.app/?convidado=Vov%C3%B3%20Lurdes
+```
+
+O envelope mostra "Para: Tia Maria", o topo do convite traz uma frase personalizada e o nome já
+vem preenchido: a pessoa só toca em **Confirmar presença** → **Confirmar**. (`%20` = espaço. O WhatsApp normalmente aceita o link com espaço e
+acento direto também.)
+
+## 7. Depois do chá: revelação 🎉
+
+Em `js/config.js`, coloque `revelacao: 'menino'` ou `revelacao: 'menina'` e publique de novo.
+O convite passa a abrir com "É menina! 💗" + confete, mostra o placar final dos palpites e, para quem votou
+pelo mesmo celular, diz se acertou.
+É um ótimo jeito de contar para quem não pôde ir.
+
+---
+
+### Dúvidas comuns
+
+- **A pessoa confirmou duas vezes?** A planilha atualiza a linha existente se o nome for igual.
+- **Alguém quer trocar o presente?** No próprio aparelho aparece "desfazer escolha". Ou apague a linha na aba *Presentes*.
+- **Duas pessoas clicaram no mesmo presente ao mesmo tempo?** O script trava a planilha durante a reserva. A segunda pessoa recebe "alguém acabou de escolher esse presente".
+- **Quero mudar textos fixos** (ex.: "Confirmar presença", "Não poderei ir"): estão no `index.html`.
+- **A pessoa abriu o convite pelo celular de outra pessoa?** O convite lembra a resposta por aparelho. Em "Alterar resposta" dá para confirmar outro nome.
