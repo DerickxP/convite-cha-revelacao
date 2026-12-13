@@ -30,12 +30,13 @@ body.ar .cabecalho, body.ar #tela-capa, body.ar #tela-inicio { display: none !im
 .ar-sub { margin: -8px 0 4px; font-family: var(--titulo); font-weight: 300; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--marrom-suave); }
 .ar-passos { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; text-align: left; font-size: .95rem; }
 .ar-passos li { display: flex; gap: 12px; align-items: center; }
-.ar-passos span { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--taupe); color: #fff; font-weight: 700; font-size: .85rem; }
+.ar-passos li > span:first-child { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--taupe); color: #fff; font-weight: 700; font-size: .85rem; }
+.ar-passo-texto { flex: 1; min-width: 0; }
 .ar-painel .botao-grande { margin-top: 6px; }
 .ar-painel .link-suave { font-size: .85rem; }
 .ar-painel p { margin: 0; }
 .ar-girando { width: 44px; height: 44px; border: 3px solid var(--linha); border-top-color: var(--taupe); border-radius: 50%; animation: girar .8s linear infinite; }
-.ar-versao { position: fixed; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom)); margin: 0; font-size: .62rem; letter-spacing: .04em; color: var(--marrom-suave); opacity: .7; }
+.ar-versao { position: fixed; left: 0; right: 0; bottom: calc(66px + env(safe-area-inset-bottom)); margin: 0; font-size: .62rem; letter-spacing: .04em; color: var(--marrom-suave); opacity: .7; }
 
 /* ---------- Sobre a câmera: mira, dica, foto, crédito ---------- */
 .ar-mira {
@@ -54,7 +55,8 @@ body.ar-ativo:not(.alvo):not(.folha-aberta) .ar-mira { opacity: 1; animation: mi
 .ar-mira i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
 
 .ar-dica {
-  position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 50;
+  /* No alto, abaixo de "Sem câmera" e do botão de música: o rodapé direito é do selo "Powered by Netlify" */
+  position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top)); z-index: 50;
   max-width: 88vw;
   margin: 0;
   padding: 10px 20px;
@@ -71,7 +73,7 @@ body.ar-ativo:not(.alvo):not(.folha-aberta) .ar-mira { opacity: 1; animation: mi
 body.folha-aberta .ar-dica { opacity: 0; }
 
 .ar-foto {
-  position: fixed; right: 14px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 50;
+  position: fixed; left: 14px; bottom: calc(38px + env(safe-area-inset-bottom)); z-index: 50; /* à esquerda, acima do crédito: o selo da Netlify ocupa o canto direito */
   width: 56px; height: 56px;
   display: grid; place-items: center;
   border: 3px solid #fff; border-radius: 50%;
@@ -98,13 +100,12 @@ body.folha-aberta .ar-foto { opacity: 0; pointer-events: none; }
   box-shadow: var(--sombra-leve);
 }
 .ar-credito {
-  position: fixed; left: 50%; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 50;
+  /* Canto inferior esquerdo, longe do selo da Netlify (direita) */
+  position: fixed; left: 14px; right: 200px; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 50;
   margin: 0;
-  font-size: .58rem; letter-spacing: .03em;
+  font-size: .58rem; letter-spacing: .03em; line-height: 1.3; text-align: left;
   color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
-  white-space: nowrap;
   opacity: .85;
-  transform: translateX(-50%);
   pointer-events: none;
 }
 body.folha-aberta .ar-credito { opacity: 0; }
