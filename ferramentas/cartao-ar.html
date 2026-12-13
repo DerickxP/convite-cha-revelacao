@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Cartão impresso do convite em realidade aumentada (10 × 15 cm a 300 dpi = 1181 × 1772 px).
+     É ele que a câmera reconhece: a imagem gerada vira assets/cartao-ar.png e, compilada,
+     assets/alvo.mind. Veja no README como gerar (ferramentas/gerar-cartao-ar.sh).
+     As posições em px aqui são as mesmas usadas em js/ar.js (1 unidade 3D = 1181 px). -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Josefin+Sans:wght@300;400&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; width: 1181px; height: 1772px; overflow: hidden; }
+    body {
+      position: relative;
+      font-family: 'Quicksand', sans-serif; color: #7a6756;
+      background: radial-gradient(circle at 50% 32%, #fffdf9 0%, #fbf8f2 55%, #f3ece0 100%);
+    }
+    .moldura { position: absolute; inset: 36px; border: 2px solid #dccfb7; border-radius: 34px; }
+    .moldura::after { content: ''; position: absolute; inset: 8px; border: 1px solid #e8dfcf; border-radius: 26px; }
+    .nuvem { position: absolute; width: 180px; opacity: .9; }
+    .estrela { position: absolute; width: 20px; height: 20px; fill: #d9ccb6; }
+
+    /* Topo: ursinho + nomes + BABY (mesma composição do cabeçalho do site) */
+    .arte { position: absolute; left: 50%; top: 80px; width: 440px; height: 769px; transform: translateX(-50%); object-fit: contain; }
+    .nomes {
+      position: absolute; left: 0; right: 0; top: 434px;
+      display: flex; justify-content: space-between; padding: 0 225px;
+      font-family: 'Parisienne', cursive; font-size: 64px; line-height: 1; color: #a3917f;
+    }
+    .ou {
+      position: absolute; left: calc(50% + 62px); top: -14px;
+      padding: 0 10px; border-radius: 16px; background: rgba(251, 248, 242, .75);
+      font-size: 49px; color: #7a6756;
+    }
+    .baby {
+      position: absolute; left: 0; right: 0; top: 541px;
+      display: flex; justify-content: center; transform: translateX(28px);
+      font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 151px; letter-spacing: .2em; line-height: 1; color: #c4ae8a;
+    }
+    .baby .vao { width: 180px; }
+    .quem { position: absolute; right: 232px; top: 711px; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 31px; letter-spacing: .04em; color: #a3917f; }
+
+    /* Meio: título e data */
+    .pre { position: absolute; left: 0; right: 0; top: 878px; text-align: center; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 30px; letter-spacing: .14em; color: #a3917f; }
+    h1 { position: absolute; left: 0; right: 0; top: 906px; margin: 0; text-align: center; font-family: 'Parisienne', cursive; font-weight: 400; font-size: 118px; line-height: 1.1; color: #7a6756; }
+    .data { position: absolute; left: 0; right: 0; top: 1062px; text-align: center; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 34px; letter-spacing: .1em; color: #a3917f; }
+
+    /* Base: QR code e instruções */
+    .qr { position: absolute; left: 50%; top: 1140px; width: 340px; height: 340px; transform: translateX(-50%); padding: 16px; box-sizing: border-box; background: #fff; border: 2px solid #e8dfcf; border-radius: 28px; }
+    .qr img { display: block; width: 100%; height: 100%; }
+    .instrucao { position: absolute; left: 150px; right: 150px; top: 1508px; text-align: center; font-size: 26px; font-weight: 600; line-height: 1.35; color: #a3917f; }
+    .pais { position: absolute; left: 0; right: 0; top: 1616px; text-align: center; font-family: 'Parisienne', cursive; font-size: 54px; line-height: 1; color: #7a6756; }
+  </style>
+</head>
+<body>
+  <div class="moldura"></div>
+  <img class="nuvem" src="../assets/nuvem.png" style="left:52px;top:70px;width:190px" alt="">
+  <img class="nuvem" src="../assets/nuvem.png" style="right:54px;top:150px;width:160px" alt="">
+  <img class="nuvem" src="../assets/nuvem.png" style="left:70px;top:1180px;width:150px" alt="">
+  <img class="nuvem" src="../assets/nuvem.png" style="right:66px;top:1120px;width:170px" alt="">
+  <svg class="estrela" style="left:230px;top:330px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+  <svg class="estrela" style="right:250px;top:300px;width:15px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+  <svg class="estrela" style="left:150px;top:700px;width:16px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+  <svg class="estrela" style="right:130px;top:760px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+  <svg class="estrela" style="left:260px;top:1400px;width:14px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+  <svg class="estrela" style="right:270px;top:1420px" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/></svg>
+
+  <img class="arte" id="arte" src="../assets/ursinho-baloes.png" alt="">
+  <div class="nomes"><span id="menina">Menina</span><span class="ou">ou</span><span id="menino">Menino</span></div>
+  <div class="baby"><span>BA</span><span class="vao"></span><span>BY</span></div>
+  <div class="quem">Quem sou eu?</div>
+
+  <div class="pre">CONVIDAMOS VOCÊ PARA O</div>
+  <h1 id="titulo">Chá Revelação</h1>
+  <div class="data" id="data"></div>
+
+  <div class="qr"><img src="../assets/qr-ar.png" alt="QR code do convite"></div>
+  <p class="instrucao">Aponte a câmera do celular para o QR code,<br>abra o link e veja o convite ganhar vida</p>
+  <div class="pais" id="pais"></div>
+
+  <script src="../js/config.js"></script>
+  <script>
+    const C = window.CONVITE;
+    const d = new Date(C.data);
+    const f = (o) => new Intl.DateTimeFormat('pt-BR', { timeZone: C.fuso, ...o }).format(d);
+    const m = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    document.getElementById('titulo').textContent = C.titulo;
+    document.getElementById('menina').textContent = (C.nomes && C.nomes.menina) || 'Menina';
+    document.getElementById('menino').textContent = (C.nomes && C.nomes.menino) || 'Menino';
+    if (C.ilustracao) document.getElementById('arte').src = '../' + C.ilustracao.replace(/\.webp$/, '.png');
+    const [h, min] = f({ hour: '2-digit', minute: '2-digit', hour12: false }).split(':');
+    document.getElementById('data').textContent =
+      `${m(f({ weekday: 'long' }).replace('-feira', ''))}, ${f({ day: 'numeric', month: 'long', year: 'numeric' })} · ${Number(h)}h${min === '00' ? '' : min}`;
+    document.getElementById('pais').textContent = `com carinho, ${C.pais}`;
+  </script>
+</body>
+</html>

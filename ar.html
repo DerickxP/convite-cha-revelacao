@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Chá Revelação · em realidade aumentada</title>
+  <meta name="description" content="Aponte a câmera para o cartão do convite e veja o Chá Revelação ganhar vida.">
+  <meta name="theme-color" content="#fbf8f2">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chá Revelação · em realidade aumentada">
+  <meta property="og:description" content="Aponte a câmera para o cartão e veja o convite ganhar vida 🐻✨">
+  <meta property="og:url" content="https://charevelacaoantonellaoulucca.netlify.app/ar">
+  <meta property="og:image" content="https://charevelacaoantonellaoulucca.netlify.app/assets/og-image.png?v=20261213">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ursinho-baloes.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Josefin+Sans:wght@300;400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261213m">
+  <link rel="stylesheet" href="css/ar.css?v=20261213">
+
+  <!-- Bibliotecas 3D (versão fixa, servidas daqui mesmo): three.js r160 e MindAR 1.2.5 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/",
+      "mindar-image-three": "./vendor/mindar/mindar-image-three.prod.js"
+    }
+  }
+  </script>
+  <script src="js/config.js?v=20261213m"></script>
+  <script type="module" src="js/ar.js?v=20261213"></script>
+</head>
+<body class="ar na-capa">
+
+  <!-- Câmera e cena 3D (o MindAR coloca o vídeo e o canvas aqui dentro) -->
+  <div id="camera" aria-hidden="true"></div>
+
+  <!-- Abertura -->
+  <section class="ar-painel" id="ar-abertura" aria-labelledby="ar-titulo">
+    <div>
+      <img src="assets/ursinho-baloes.webp" alt="">
+      <h1 id="ar-titulo">Chá Revelação</h1>
+      <p class="ar-sub">em realidade aumentada</p>
+      <ol class="ar-passos">
+        <li><span>1</span><span class="ar-passo-texto">Toque em <strong>Abrir câmera</strong> e permita o acesso</span></li>
+        <li><span>2</span><span class="ar-passo-texto">Aponte para o <strong>cartão do convite</strong></span></li>
+        <li><span>3</span><span class="ar-passo-texto">Toque no envelope e explore ✨</span></li>
+      </ol>
+      <button class="botao botao-grande botao-brilho" type="button" id="ar-abrir">Abrir câmera</button>
+      <a class="link-suave" id="ar-link-plano" href="./">Prefiro ver o convite sem câmera</a>
+    </div>
+    <p class="ar-versao">WebAR · funciona direto no navegador, sem instalar nada</p>
+  </section>
+
+  <div class="ar-painel" id="ar-carregando" hidden>
+    <div>
+      <div class="ar-girando" aria-hidden="true"></div>
+      <p id="ar-carregando-texto">Preparando a câmera…</p>
+    </div>
+  </div>
+
+  <div class="ar-painel" id="ar-erro" hidden>
+    <div>
+      <img src="assets/ursinho-baloes.webp" alt="">
+      <h1>Ops!</h1>
+      <p id="ar-erro-texto"></p>
+      <a class="botao botao-grande" id="ar-erro-plano" href="./">Ver o convite sem câmera</a>
+      <button class="link-suave" type="button" id="ar-tentar">Tentar de novo</button>
+    </div>
+  </div>
+
+  <!-- Sobre a câmera -->
+  <div class="ar-mira" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="ar-dica" id="ar-dica" role="status" hidden></p>
+  <button class="ar-foto" id="ar-foto" type="button" aria-label="Guardar uma foto" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.4-2h5.2L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>
+  </button>
+  <div class="ar-flash" id="ar-flash" aria-hidden="true"></div>
+  <p class="ar-credito" id="ar-credito" hidden></p>
+  <a class="ar-sem-camera" id="ar-sem-camera" href="./" hidden>Sem câmera</a>
+
+  <!-- Folha com as telas do convite. O <main class="convite">, as janelinhas e o toast
+       são copiados do index.html pelo js/ar.js, que depois carrega o js/app.js normal. -->
+  <div class="folha" id="folha">
+    <div class="folha-alca"><button class="folha-fechar" id="folha-fechar" type="button" aria-label="Fechar">×</button></div>
+  </div>
+</body>
+</html>

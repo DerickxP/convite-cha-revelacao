@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Convite em realidade aumentada (ar.html)
+   Carregado DEPOIS de style.css. Esconde o que vira 3D (cabeçalho, capa e tela
+   principal) e transforma o resto do convite numa "folha" que sobe por cima da câmera.
+   ========================================================================== */
+body.ar { height: 100vh; height: 100svh; overflow: hidden; background: #141210; }
+body.ar.ar-ativo { background: #000; }
+
+/* Câmera + canvas 3D: tela toda, atrás de tudo (o MindAR posiciona o vídeo) */
+#camera { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000; touch-action: none; }
+#camera canvas { position: absolute; left: 0; top: 0; }
+#camera > div { pointer-events: none; } /* camada CSS3D do MindAR (não usada) */
+
+/* O que o 3D substitui */
+body.ar .cabecalho, body.ar #tela-capa, body.ar #tela-inicio { display: none !important; }
+
+/* ---------- Painéis: abertura, carregando, erro ---------- */
+.ar-painel {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; place-items: center;
+  padding: 24px;
+  overflow: auto;
+  background: radial-gradient(circle at 50% 30%, #fffdf9 0%, var(--fundo) 60%, #f5efe4 100%);
+  color: var(--marrom);
+  text-align: center;
+}
+.ar-painel > div { display: grid; gap: 14px; justify-items: center; max-width: 360px; }
+.ar-painel img { width: 150px; height: auto; animation: flutuar 4s ease-in-out infinite; }
+.ar-painel h1 { margin: 0; font-family: var(--script); font-weight: 400; font-size: 2.7rem; line-height: 1.1; }
+.ar-sub { margin: -8px 0 4px; font-family: var(--titulo); font-weight: 300; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--marrom-suave); }
+.ar-passos { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; text-align: left; font-size: .95rem; }
+.ar-passos li { display: flex; gap: 12px; align-items: center; }
+.ar-passos span { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--taupe); color: #fff; font-weight: 700; font-size: .85rem; }
+.ar-painel .botao-grande { margin-top: 6px; }
+.ar-painel .link-suave { font-size: .85rem; }
+.ar-painel p { margin: 0; }
+.ar-girando { width: 44px; height: 44px; border: 3px solid var(--linha); border-top-color: var(--taupe); border-radius: 50%; animation: girar .8s linear infinite; }
+.ar-versao { position: fixed; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom)); margin: 0; font-size: .62rem; letter-spacing: .04em; color: var(--marrom-suave); opacity: .7; }
+
+/* ---------- Sobre a câmera: mira, dica, foto, crédito ---------- */
+.ar-mira {
+  position: fixed; left: 50%; top: 46%; z-index: 45;
+  width: min(60vw, 280px); aspect-ratio: 2 / 3;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+}
+body.ar-ativo:not(.alvo):not(.folha-aberta) .ar-mira { opacity: 1; animation: mira 2.2s ease-in-out infinite; }
+.ar-mira i { position: absolute; width: 36px; height: 36px; border: 3px solid rgba(255, 253, 249, .95); }
+.ar-mira i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+.ar-mira i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+.ar-mira i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; }
+.ar-mira i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+
+.ar-dica {
+  position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 50;
+  max-width: 88vw;
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, .93);
+  color: var(--marrom);
+  font-family: var(--titulo); font-weight: 400; font-size: .95rem; letter-spacing: .03em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: var(--sombra);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity .3s;
+}
+body.folha-aberta .ar-dica { opacity: 0; }
+
+.ar-foto {
+  position: fixed; right: 14px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 50;
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border: 3px solid #fff; border-radius: 50%;
+  background: rgba(255, 253, 249, .9);
+  color: var(--taupe);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  transition: transform .15s, opacity .3s;
+}
+.ar-foto:active { transform: scale(.92); }
+.ar-foto svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.folha-aberta .ar-foto { opacity: 0; pointer-events: none; }
+.ar-flash { position: fixed; inset: 0; z-index: 300; background: #fff; opacity: 0; pointer-events: none; }
+.ar-flash.ativo { animation: flash .5s ease-out; }
+
+.ar-sem-camera {
+  position: fixed; left: 14px; top: max(14px, env(safe-area-inset-top)); z-index: 50;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, .88);
+  color: var(--marrom);
+  font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+  text-decoration: none;
+  box-shadow: var(--sombra-leve);
+}
+.ar-credito {
+  position: fixed; left: 50%; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 50;
+  margin: 0;
+  font-size: .58rem; letter-spacing: .03em;
+  color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+  white-space: nowrap;
+  opacity: .85;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+body.folha-aberta .ar-credito { opacity: 0; }
+
+/* ---------- Folha com as telas do convite (presença, local, presentes...) ---------- */
+.folha {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  max-height: 88vh; max-height: 88svh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 28px 28px 0 0;
+  background: radial-gradient(circle at 50% 0%, #fffdf9 0%, var(--fundo) 55%, #f5efe4 100%);
+  box-shadow: 0 -20px 60px rgba(40, 30, 20, .35);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .45s;
+}
+body.folha-aberta .folha { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.folha-alca {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: center;
+  padding: 12px 0 4px;
+  background: linear-gradient(#fffdf9 60%, rgba(255, 253, 249, 0));
+}
+.folha-alca::before { content: ''; width: 44px; height: 5px; border-radius: 999px; background: var(--bege); }
+.folha-fechar {
+  position: absolute; right: 12px; top: 10px;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: var(--areia);
+  color: var(--marrom);
+  font-size: 1.3rem; line-height: 1;
+  cursor: pointer;
+}
+.folha .convite { min-height: 0; padding: 0 20px 28px; }
+.folha .convite::before, .folha .convite::after { display: none; }
+.folha .tela { padding-top: 0; }
+
+@keyframes mira { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.04); } }
+@keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }

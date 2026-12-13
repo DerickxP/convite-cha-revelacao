@@ -157,6 +157,51 @@ pelo mesmo celular, diz se acertou.
 
 ---
 
+## 8. Convite em realidade aumentada (WebAR) 🐻📱
+
+Além do link normal, existe uma versão em **realidade aumentada**: a pessoa aponta a câmera do celular para o
+**cartão impresso** e o convite "sai" dele: o ursinho flutua com os balões, as nuvens passam, os nomes e o
+"BABY" aparecem, o envelope abre (com a música) e os cinco ícones ficam no ar. Tocar num ícone abre a tela
+correspondente (presença, local, presentes, palpite, informações) numa folha por cima da câmera. Tudo roda
+no navegador, sem instalar app, e as respostas vão para a mesma planilha.
+
+```
+ar.html                        → página da realidade aumentada (endereço /ar)
+js/ar.js                       → cena 3D + ponte com o app.js (as telas são as do index.html, copiadas em tempo real)
+css/ar.css                     → folha, mira, dicas
+vendor/three, vendor/mindar    → three.js r160 e MindAR 1.2.5 (MIT), servidos daqui para não depender de CDN
+assets/cartao-ar.png           → cartão impresso 10 × 15 cm (300 dpi), é ele que a câmera reconhece
+assets/alvo.mind               → cartão compilado para o MindAR
+assets/qr-ar.png               → QR code do cartão (leva para /ar)
+ferramentas/cartao-ar.html     → modelo do cartão (nomes, data e título vêm do config.js)
+ferramentas/gerar-cartao-ar.sh → gera QR + cartão + alvo
+```
+
+**Como funciona para o convidado:** escaneia o QR code do cartão com a câmera do celular → abre o link `/ar` →
+toca em "Abrir câmera" → aponta de novo para o cartão. Quem não quiser usar a câmera tem o botão
+"ver sem câmera", que abre o convite normal. Depois de abrir o envelope, o botão de foto guarda uma imagem
+(câmera + convite 3D) para compartilhar.
+
+**Testar no computador, sem câmera:** abra `http://localhost:8000/ar.html?simular`. A cena aparece sobre a
+imagem do cartão, com a "câmera na mão" balançando; o mouse muda o ângulo.
+
+**Testar no celular:** a câmera só funciona em **https** (ou localhost), então use o site publicado
+(ou `netlify deploy --dir .` para gerar um endereço de rascunho). Aponte para o cartão impresso ou
+para `assets/cartao-ar.png` aberto na tela de outro aparelho.
+
+**Regenerar o cartão** (depois de mudar nomes, data ou endereço do site):
+
+```bash
+ferramentas/gerar-cartao-ar.sh          # QR + cartão + alvo (precisa de python3 + qrcode, node, Chromium e playwright-core)
+node ferramentas/gerar-cartao-ar.mjs --so-cartao   # só o PNG do cartão
+node ferramentas/gerar-cartao-ar.mjs --so-alvo     # só compilar o alvo
+```
+
+Se preferir, abra `ferramentas/compilar-alvo.html` pelo servidor local e compile pelo navegador.
+Imprima `assets/cartao-ar.png` em papel fosco (brilho atrapalha a câmera) no tamanho 10 × 15 cm.
+As posições em `js/ar.js` são as mesmas do `cartao-ar.html` (1 unidade 3D = 1181 px do cartão), então
+se mexer no desenho do cartão, ajuste lá também.
+
 ### Dúvidas comuns
 
 - **Quer apagar os testes?** Sem a planilha ligada (modo demonstração), nada sai do celular de quem testou:

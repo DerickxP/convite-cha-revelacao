@@ -20,3 +20,15 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Convite em realidade aumentada: o QR code do cartão aponta para /ar, que serve o ar.html
+[[redirects]]
+  from = "/ar"
+  to = "/ar.html"
+  status = 200
+
+# Bibliotecas 3D (three.js e MindAR) com versão fixa: podem ficar em cache por 1 ano
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
