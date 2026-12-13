@@ -160,6 +160,7 @@ body.revelado .cab-nome:not(.oculto) { font-size: 2.1rem; color: var(--marrom); 
   color: var(--marrom);
 }
 .subtitulo-script { margin: 0 0 8px; font-family: var(--script); font-weight: 400; font-size: 1.9rem; line-height: 1.1; color: var(--marrom); }
+.credito { margin: 18px 0 0; font-size: 0.66rem; letter-spacing: 0.03em; color: var(--marrom-suave); opacity: 0.7; }
 .dica { margin: 10px 0 0; font-family: var(--titulo); font-weight: 300; font-size: 0.92rem; letter-spacing: 0.04em; color: var(--marrom-suave); }
 .texto-suave { margin: 0; color: var(--marrom-suave); max-width: 28em; }
 .pequeno { font-size: 0.85rem; }
@@ -298,7 +299,7 @@ body.entrando #tela-inicio > :nth-child(7) { animation-delay: 0.44s; }
   color: var(--marrom-suave);
 }
 .data-centro { display: grid; justify-items: center; }
-.data-arco { width: 116px; height: 34px; margin-bottom: -8px; font-family: var(--script); font-size: 20px; fill: var(--marrom); }
+.data-arco { width: 124px; height: 36px; margin-bottom: -3px; overflow: visible; font-family: var(--script); font-size: 23px; fill: var(--marrom); }
 .data-centro strong {
   font-family: var(--titulo);
   font-weight: 300;
@@ -511,6 +512,7 @@ body.entrando #tela-inicio > :nth-child(7) { animation-delay: 0.44s; }
 .desfazer { margin-top: 6px; border: 0; background: none; font-size: 0.76rem; color: var(--marrom-suave); text-decoration: underline; cursor: pointer; }
 
 .pix { display: grid; justify-items: center; gap: 8px; margin-top: 10px; padding: 20px 16px; border-radius: 18px; background: var(--papel); border: 1px solid var(--linha); }
+.pix-qr { width: 176px; height: 176px; padding: 8px; background: #fff; border-radius: 14px; border: 1px solid var(--linha); box-sizing: content-box; }
 .pix-chave { display: grid; gap: 2px; width: 100%; padding: 12px; border: 1.5px dashed var(--ouro); border-radius: 14px; background: var(--areia); }
 .pix-chave small { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--marrom-suave); }
 .pix-chave code { font-family: var(--fonte); font-weight: 700; font-size: 0.9rem; letter-spacing: -0.01em; word-break: break-all; }

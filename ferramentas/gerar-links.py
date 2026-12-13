@@ -13,7 +13,7 @@ import urllib.parse
 SITE = 'https://charevelacaoantonellaoulucca.netlify.app/'
 MENSAGEM = (
     '{nome}, você é nosso convidado(a) especial para o Chá Revelação da Antonella ou do Lucca! 🧸\n'
-    'Domingo, 10 de janeiro, às 10h.\n'
+    'Domingo, 10 de janeiro, às 11h.\n'
     'Abra seu convite aqui: {link}'
 )
 

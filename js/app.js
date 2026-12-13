@@ -406,6 +406,11 @@
     audio = new Audio(C.musica);
     audio.loop = true;
     audio.volume = 0.5;
+    if (C.musicaCredito) {
+      const cred = $('#credito-musica');
+      cred.textContent = `♪ Música: ${C.musicaCredito}`;
+      cred.hidden = false;
+    }
     const btn = $('#btn-musica');
     btn.hidden = false;
     btn.addEventListener('click', () => tocarMusica(audio.paused));
@@ -848,6 +853,18 @@
         const ok = await copiar(C.pix.chave);
         toast(ok ? 'Chave Pix copiada! Obrigado pelo carinho 💕' : 'Não deu para copiar. Selecione a chave e copie manualmente.', !ok);
       });
+      if (C.pix.qr) {
+        $('#pix-qr').src = C.pix.qr;
+        $('#pix-qr').hidden = false;
+      }
+      if (C.pix.copiaECola) {
+        const b = $('#btn-copiar-codigo');
+        b.hidden = false;
+        b.addEventListener('click', async () => {
+          const ok = await copiar(C.pix.copiaECola);
+          toast(ok ? 'Código Pix copiado! Cole no app do seu banco em "Pix copia e cola" 💕' : 'Não deu para copiar. Use a chave acima.', !ok);
+        });
+      }
     }
 
     $('#form-presente').addEventListener('submit', async (e) => {
@@ -891,6 +908,8 @@
           toast(`Obrigado, ${primeiroNome(nome)}! "${p.nome}" está reservado para você 💝`);
           confete();
           atualizarResumo();
+          // Presente escolhido? Volta para o início do convite (o confete continua por cima).
+          setTimeout(() => irPara('inicio', true), 1400);
         } catch (err) {
           erro.textContent = 'Não conseguimos reservar agora 😕 Tente de novo.';
         }

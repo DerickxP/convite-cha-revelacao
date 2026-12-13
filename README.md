@@ -64,7 +64,12 @@ como "Alice ou Théo"), data, endereço, WhatsApp, Pix, tabela de fraldas, lista
 - **Cores**: no topo do `css/style.css` (`--azul`, `--rosa`, `--ouro`...).
 - **Música**: coloque um `.mp3` em `assets/` e informe em `musica: 'assets/musica.mp3'`.
   Ela começa a tocar quando o envelope é aberto (o navegador só deixa tocar depois de um toque).
-  Use uma música que você tenha direito de usar.
+  Use uma música que você tenha direito de usar. A atual é **"Teddy Bear Waltz", de Kevin MacLeod
+  (incompetech.com)**, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): o crédito em
+  `musicaCredito` aparece no rodapé da tela inicial e é obrigatório enquanto ela for usada.
+- **Pix**: `chave`, `tipo`, `titular` e `banco` (vazios ficam ocultos). `qr` é a imagem do QR code
+  (`assets/pix-qr.png`) e `copiaECola` é o código que está dentro dele (o "Pix copia e cola" do app do banco).
+  Deixe os dois vazios para mostrar só a chave.
 
 ## 3. Ligar a planilha do Google (confirmações, presentes e palpites)
 
@@ -139,8 +144,8 @@ https://seu-convite.netlify.app/?convidado=Tia%20Maria
 https://seu-convite.netlify.app/?convidado=Vov%C3%B3%20Lurdes
 ```
 
-O envelope mostra "Para: Tia Maria", o topo do convite traz uma frase personalizada e o nome já
-vem preenchido: a pessoa só toca em **Confirmar presença** → **Confirmar**. (`%20` = espaço. O WhatsApp normalmente aceita o link com espaço e
+A capa e o topo do convite mostram "Tia Maria, convidamos você para o…", o nome já vem preenchido
+na confirmação e na escolha de presente: a pessoa só toca em **Confirmar presença** → **Confirmar**. (`%20` = espaço. O WhatsApp normalmente aceita o link com espaço e
 acento direto também.)
 
 ## 7. Depois do chá: revelação 🎉

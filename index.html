@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Josefin+Sans:wght@300;400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261213h">
+  <link rel="stylesheet" href="css/style.css?v=20261213k">
 </head>
 <body class="na-capa">
 
@@ -161,6 +161,7 @@
       <p class="dica">Clique nos ícones para interagir</p>
 
       <p class="versiculo" id="versiculo" hidden></p>
+      <p class="credito" id="credito-musica" hidden></p>
     </section>
 
     <!-- ============ PRESENÇA ============ -->
@@ -234,12 +235,14 @@
         <div class="pix" id="pix" data-secao="pix">
           <h3 class="subtitulo-script">Presente via Pix</h3>
           <p class="texto-suave" id="pix-texto"></p>
+          <img class="pix-qr" id="pix-qr" alt="QR code do Pix" width="176" height="176" loading="lazy" hidden>
           <div class="pix-chave">
             <small id="pix-tipo">Chave</small>
             <code id="pix-chave"></code>
           </div>
           <p class="texto-suave pequeno" id="pix-titular"></p>
           <button class="botao botao-grande" type="button" id="btn-copiar-pix">Copiar chave Pix</button>
+          <button class="botao botao-grande botao-contorno" type="button" id="btn-copiar-codigo" hidden>Copiar Pix copia e cola</button>
         </div>
       </div>
       <button class="voltar" type="button" data-voltar><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><small>Voltar</small></button>
@@ -354,7 +357,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=20261213h"></script>
-  <script src="js/app.js?v=20261213h"></script>
+  <script src="js/config.js?v=20261213k"></script>
+  <script src="js/app.js?v=20261213k"></script>
 </body>
 </html>

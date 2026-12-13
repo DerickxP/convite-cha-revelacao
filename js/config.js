@@ -49,8 +49,11 @@ window.CONVITE = {
   pix: {
     chave: '2cfa4285-1ed0-4c25-a1f8-6a52a8fbf80f',
     tipo: 'aleatória', // aparece como "Chave (aleatória)"
-    titular: '', // nome que aparece para quem for pagar ('' para ocultar)
-    banco: '', // ex.: 'Nubank' ('' para ocultar)
+    titular: 'Derick Gutemberg Barbosa Portela', // nome que aparece para quem for pagar ('' para ocultar)
+    banco: 'Nubank', // '' para ocultar
+    // QR code do Pix (imagem em assets/) e o código "copia e cola" que ele contém. '' para não mostrar.
+    qr: 'assets/pix-qr.png',
+    copiaECola: '00020126580014BR.GOV.BCB.PIX01362cfa4285-1ed0-4c25-a1f8-6a52a8fbf80f5204000053039865802BR5924Derick Gutemberg Barbosa6009SAO PAULO62140510gRNoJoHTDB630438EF',
     texto: 'Prefere contribuir com qualquer valor? Ficaremos muito felizes!',
   },
 
@@ -89,7 +92,10 @@ window.CONVITE = {
   ilustracao: 'assets/ursinho-baloes.webp',
 
   // Música de fundo: coloque um .mp3 em assets/ e informe o caminho. '' = sem música.
-  musica: '',
+  // Começa a tocar quando a pessoa abre o envelope; há um botão para pausar.
+  musica: 'assets/musica.mp3',
+  // Crédito obrigatório da música (licença CC BY 4.0). '' se usar outra música sem essa exigência.
+  musicaCredito: '"Teddy Bear Waltz", Kevin MacLeod (incompetech.com) · CC BY 4.0',
 
   // URL do Google Apps Script (ver README). Vazio = MODO DEMONSTRAÇÃO
   // (as respostas ficam só no navegador, para testar).
