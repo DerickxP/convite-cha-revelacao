@@ -31,7 +31,7 @@ const Y = (pxTopo) => ALTURA / 2 - u(pxTopo); // y a partir do topo (y cresce pa
 const RES = 1400; // px por unidade nas texturas desenhadas
 const F = (pxCartao) => Math.round((pxCartao * RES) / PX * 1.08); // fonte: px do cartão → px da textura (8% maior)
 
-const estado = { iniciado: false, alvo: false, surgiu: false, envelopeAberto: false };
+const estado = { iniciado: false, alvo: false, surgiu: false, envelopeAberto: false, musicaPausadaPeloAlvo: false };
 let renderer, scene, camera, grupo;
 let video = null;
 let recursos = null;
@@ -54,6 +54,7 @@ async function montarDOM() {
   };
   document.body.prepend(pegar('body > svg')); // símbolos reutilizados (estrela, laço, gravata, mãozinha)
   document.body.append(pegar('#confete'), pegar('#btn-musica'));
+  $('#btn-musica').addEventListener('click', (e) => { if (e.isTrusted) estado.musicaPausadaPeloAlvo = false; });
   $('#folha').append(pegar('main.convite'));
   for (const d of Array.from(doc.querySelectorAll('dialog'))) document.body.append(document.adoptNode(d));
   document.body.append(pegar('#toast'));
@@ -103,6 +104,8 @@ function ligarFolha() {
       if (nome) folha.scrollTop = 0;
     }
     document.body.classList.toggle('folha-aberta', !!nome);
+    if (nome) cancelarPausaMusica(); // com a folha aberta o cartão sai de vista de propósito
+    else if (estado.iniciado && !estado.alvo) agendarPausaMusica();
   });
   for (const t of subtelas()) obs.observe(t, { attributes: true, attributeFilter: ['hidden'] });
   $('#folha-fechar').addEventListener('click', fecharFolha);
@@ -280,6 +283,8 @@ async function iniciarSimulacao() {
 function exporDepuracao() {
   window.__ar = {
     estado,
+    alvoEncontrado,
+    alvoPerdido,
     cena: () => cena,
     executar,
     projetar(obj) {
@@ -304,6 +309,7 @@ function loop(agora) {
 function alvoEncontrado() {
   estado.alvo = true;
   document.body.classList.add('alvo');
+  retomarMusicaPeloAlvo();
   $('#ar-foto').hidden = false;
   if (!estado.surgiu) {
     estado.surgiu = true;
@@ -315,7 +321,43 @@ function alvoEncontrado() {
 function alvoPerdido() {
   estado.alvo = false;
   document.body.classList.remove('alvo');
+  agendarPausaMusica();
   atualizarDica();
+}
+
+// ------------------------------------------------------------------------
+// Música: some o cartão, para a música (com tolerância para a mão tremer);
+// volta o cartão, volta a música. A música em si é do app.js: a ponte é o
+// botão #btn-musica. Pausa manual do convidado é respeitada (clique de verdade
+// limpa a marca musicaPausadaPeloAlvo).
+// ------------------------------------------------------------------------
+const PAUSA_MUSICA_MS = 1500;
+let pausaMusicaTimer = 0;
+
+function cancelarPausaMusica() {
+  clearTimeout(pausaMusicaTimer);
+  pausaMusicaTimer = 0;
+}
+
+function agendarPausaMusica() {
+  cancelarPausaMusica();
+  pausaMusicaTimer = setTimeout(() => {
+    pausaMusicaTimer = 0;
+    if (estado.alvo || document.body.classList.contains('folha-aberta')) return;
+    const btn = $('#btn-musica');
+    if (btn && btn.classList.contains('tocando')) {
+      btn.click(); // app.js pausa
+      estado.musicaPausadaPeloAlvo = true;
+    }
+  }, PAUSA_MUSICA_MS);
+}
+
+function retomarMusicaPeloAlvo() {
+  cancelarPausaMusica();
+  if (!estado.musicaPausadaPeloAlvo) return;
+  estado.musicaPausadaPeloAlvo = false;
+  const btn = $('#btn-musica');
+  if (btn && !btn.classList.contains('tocando')) btn.click(); // app.js toca de novo
 }
 
 // ------------------------------------------------------------------------
