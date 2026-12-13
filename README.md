@@ -91,7 +91,12 @@ quem escolheu cada presente aparecem **só na planilha**.
 
 ## 4. Publicar (de graça)
 
-Escolha uma opção:
+> **Este convite está publicado em <https://charevelacaoantonellaoulucca.netlify.app/>** (Netlify, site
+> `charevelacaoantonellaoulucca`). Para publicar uma mudança: `netlify deploy --prod --dir .` dentro da pasta
+> (precisa da Netlify CLI logada). O repositório GitHub `DerickxP/convite-cha-revelacao` guarda o código e o
+> endereço antigo do GitHub Pages redireciona para o oficial.
+
+Outras opções, se quiser começar do zero:
 
 **Netlify Drop (mais fácil, sem conta de programador)**
 1. Acesse <https://app.netlify.com/drop>.

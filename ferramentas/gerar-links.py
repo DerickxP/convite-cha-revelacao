@@ -10,7 +10,7 @@ import csv
 import sys
 import urllib.parse
 
-SITE = 'https://derickxp.github.io/convite-cha-revelacao/'
+SITE = 'https://charevelacaoantonellaoulucca.netlify.app/'
 MENSAGEM = (
     '{nome}, você é nosso convidado(a) especial para o Chá Revelação da Antonella ou do Lucca! 🧸\n'
     'Domingo, 10 de janeiro, às 10h.\n'
