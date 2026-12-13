@@ -12,6 +12,9 @@
  *        - Quem pode acessar: Qualquer pessoa
  *   5. Copie a URL que termina em /exec e cole em apiUrl no js/config.js.
  *
+ *  Fez testes? Selecione a função "limparTestes" e clique em Executar para
+ *  apagar todas as respostas (os cabeçalhos ficam).
+ *
  *  Se alterar este código depois: Implantar > Gerenciar implantações >
  *  editar (lápis) > Versão: "Nova versão" > Implantar. A URL continua a mesma.
  */
@@ -196,6 +199,21 @@ function configurar() {
   r.getRange('A8:B8').setFontWeight('bold');
   r.setColumnWidth(1, 220);
   r.setColumnWidth(2, 120);
+}
+
+/**
+ * Apaga TODAS as respostas (confirmações, presentes e palpites) e mantém os
+ * cabeçalhos. Use depois dos testes, antes de mandar o convite de verdade:
+ * selecione "limparTestes" no topo do editor e clique em Executar.
+ */
+function limparTestes() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  [ABAS.confirmacoes, ABAS.presentes, ABAS.palpites].forEach(function (def) {
+    var aba = ss.getSheetByName(def.nome);
+    if (!aba) return;
+    var n = aba.getLastRow() - 1;
+    if (n > 0) aba.deleteRows(2, n);
+  });
 }
 
 /* ------------------------------------------------------------------------ */

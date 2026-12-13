@@ -159,6 +159,11 @@ pelo mesmo celular, diz se acertou.
 
 ### Dúvidas comuns
 
+- **Quer apagar os testes?** Sem a planilha ligada (modo demonstração), nada sai do celular de quem testou:
+  não há o que apagar do seu lado. Com a planilha ligada, abra o Apps Script, selecione a função **`limparTestes`**
+  e clique em **Executar**: apaga todas as confirmações, presentes e palpites (ou apague só as linhas que quiser).
+  Quem testou no celular volta a ver o convite "zerado" assim que a planilha é ligada; se o teste já foi
+  com a planilha ligada, a pessoa usa *Alterar resposta* / *desfazer escolha*, ou limpa os dados do site no navegador.
 - **A pessoa confirmou duas vezes?** A planilha atualiza a linha existente se o nome for igual.
 - **Alguém quer trocar o presente?** No próprio aparelho aparece "desfazer escolha". Ou apague a linha na aba *Presentes*.
 - **Duas pessoas clicaram no mesmo presente ao mesmo tempo?** O script trava a planilha durante a reserva. A segunda pessoa recebe "alguém acabou de escolher esse presente".

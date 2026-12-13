@@ -40,6 +40,7 @@ window.CONVITE = {
   // Tela "Informações importantes": um item por linha
   informacoes: [
     'Venha de branco, bege ou off white.',
+    'A revelação acontece às 11h, não se atrase!',
   ],
 
   // WhatsApp dos papais: só números, com 55 + DDD

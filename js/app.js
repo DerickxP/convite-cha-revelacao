@@ -15,7 +15,9 @@
   // ------------------------------------------------------------------------
   // Utilidades
   // ------------------------------------------------------------------------
-  const PREFIXO = 'convite:' + (C.data || '') + ':';
+  // O que a pessoa fez neste aparelho (presença, presente, palpite). Separado por modo:
+  // testes feitos sem planilha (demonstração) somem sozinhos quando a planilha é ligada.
+  const PREFIXO = 'convite:' + (C.apiUrl ? 'real' : 'demo') + ':' + (C.data || '') + ':';
   const local = {
     get(chave, padrao) {
       try {
