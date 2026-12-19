@@ -61,9 +61,6 @@
   const revelado = C.revelacao === 'menino' || C.revelacao === 'menina';
   const encerrado = () => Date.now() >= fimEvento || revelado;
 
-  const params = new URLSearchParams(location.search);
-  const convidado = (params.get('convidado') || params.get('para') || '').trim().slice(0, 60);
-
   // ------------------------------------------------------------------------
   // Toast, confete, janelinhas
   // ------------------------------------------------------------------------
@@ -288,8 +285,9 @@
       $('#env-selo').innerHTML = '<span>♥</span>';
     }
 
-    if (convidado) {
-      for (const n of $$('[data-convidamos]')) n.textContent = `${convidado}, convidamos você para o`;
+    // Frase da capa e do topo: a mesma para todos os convidados (sem link personalizado)
+    if (C.convidamos) {
+      for (const n of $$('[data-convidamos]')) n.textContent = C.convidamos;
     }
 
     const v = C.versiculo || {};
@@ -600,7 +598,7 @@
         renderPalpite();
         confete(palpite === 'menino' ? ['#c4d3de', '#8fa9bd', '#e6eef3'] : ['#e4c3c3', '#c98f8f', '#f6e3e3']);
         try {
-          const r = await api.enviar('palpite', { palpite, nome: (rsvp && rsvp.nome) || convidado || '' });
+          const r = await api.enviar('palpite', { palpite, nome: (rsvp && rsvp.nome) || '' });
           if (r.ok === false) throw new Error(r.erro);
           atualizarResumo();
         } catch (e) {
@@ -673,7 +671,7 @@
     $('#rsvp-erro').textContent = '';
     f.nome.classList.remove('invalido');
 
-    f.nome.value = (salvo && salvo.nome) || convidado || f.nome.value || '';
+    f.nome.value = (salvo && salvo.nome) || f.nome.value || '';
     f.adultos.value = (salvo && salvo.adultos) || 1;
     f.criancas.value = (salvo && salvo.criancas) || 0;
     f.recado.value = (salvo && salvo.recado) || '';
@@ -769,7 +767,7 @@
   function renderFraldaDestaque() {
     if (!secaoAtiva('fraldas') || !secaoAtiva('presentes')) return;
     const rsvp = local.get('meu-rsvp', null);
-    const nome = (rsvp && rsvp.nome) || convidado;
+    const nome = rsvp && rsvp.nome;
     $('#fralda-destaque').textContent = nome ? textoFralda(nome) : '';
   }
 
@@ -830,7 +828,7 @@
     const rsvp = local.get('meu-rsvp', null);
     const input = $('#form-presente').elements.nome;
     input.classList.remove('invalido');
-    input.value = (rsvp && rsvp.nome) || convidado || input.value || '';
+    input.value = (rsvp && rsvp.nome) || input.value || '';
     abrirDialogo(modal);
     if (input.value) $('button[type="submit"]', modal).focus();
   }

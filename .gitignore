@@ -2,9 +2,6 @@
 Thumbs.db
 *.log
 node_modules/
-convidados.txt
-links.csv
-links.txt
 
 # Local Netlify folder
 .netlify

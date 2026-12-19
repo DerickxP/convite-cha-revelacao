@@ -4,13 +4,12 @@ Convite interativo em formato de site (um link para mandar no WhatsApp), com:
 
 - **Capa com envelope e selo de cera** que abre ao toque (e música opcional)
 - **Topo com ursinho em aquarela, os nomes pensados e "BABY"**, igual nos convites de papelaria
-- **Link personalizado por convidado**: `?convidado=Tia Maria`
 - **Contagem regressiva**
 - **Local** com mapa, botões do Google Maps e Waze, e **adicionar à agenda** (Google e iPhone)
 - **Dica de traje** (azul ou rosa, conforme o palpite)
 - **Palpite "Time Menino × Time Menina"** com placar ao vivo
 - **Tela principal com 5 ícones**: Confirmar Presença, Localização, Sugestões de Presentes, Palpite e Informações. Cada um abre uma tela própria com botão "Voltar"
-- **Confirmar presença em 2 toques** (nome + quantas pessoas). Com link personalizado, o nome já vem preenchido
+- **Confirmar presença em 2 toques** (nome + quantas pessoas)
 - **Recadinho opcional** para os papais, depois de confirmar
 - **Lista de presentes com reserva**: quando alguém escolhe, o item é marcado e não se repete
 - **Fralda pela inicial do nome**
@@ -51,7 +50,8 @@ Abra <http://localhost:8000> (no celular: use o modo responsivo do navegador, `F
 ## 2. Personalizar
 
 Edite **`js/config.js`**: nomes dos pais, **nomes pensados para o bebê** (`nomes: { menina, menino }`, aparecem no topo
-como "Alice ou Théo"), data, endereço, WhatsApp, Pix, tabela de fraldas, lista de presentes, a lista de
+como "Alice ou Théo"), a **frase da capa** (`convidamos`, a mesma para todos: o link é um só, sem nome de convidado),
+data, endereço, WhatsApp, Pix, tabela de fraldas, lista de presentes, a lista de
 **informações importantes** e o **versículo** do rodapé.
 
 - **Ilustração do topo**: `assets/ursinho-baloes.webp` (aquarela gerada por IA, com fundo transparente; há também a versão `.png`). Pode trocar
@@ -62,11 +62,11 @@ como "Alice ou Théo"), data, endereço, WhatsApp, Pix, tabela de fraldas, lista
   e, se quiser, `link` (sugestão de loja). **Não mude o `id` depois de publicar**, porque é ele que liga a reserva ao item.
 - **Seções**: em `secoes`, coloque `false` no que não quiser mostrar.
 - **Cores**: no topo do `css/style.css` (`--azul`, `--rosa`, `--ouro`...).
-- **Música**: coloque um `.mp3` em `assets/` e informe em `musica: 'assets/musica.mp3'`.
-  Ela começa a tocar quando o envelope é aberto (o navegador só deixa tocar depois de um toque).
-  Use uma música que você tenha direito de usar. A atual é **"Teddy Bear Waltz", de Kevin MacLeod
-  (incompetech.com)**, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): o crédito em
-  `musicaCredito` aparece no rodapé da tela inicial e é obrigatório enquanto ela for usada.
+- **Música**: coloque um `.mp3` em `assets/` e informe em `musica`. Ela começa a tocar quando o envelope
+  é aberto (o navegador só deixa tocar depois de um toque) e o crédito em `musicaCredito` aparece no rodapé
+  da tela inicial. A atual é **"Anunciação" na voz de Mariana Nolasco** (`assets/musica-anunciacao.mp3`,
+  volume normalizado, com fade de entrada e saída, 112 kbps). Se trocar, use outro nome de arquivo: a pasta
+  `assets/` fica em cache por 1 ano no navegador.
 - **Pix**: `chave`, `tipo`, `titular` e `banco` (vazios ficam ocultos). `qr` é a imagem do QR code
   (`assets/pix-qr.png`) e `copiaECola` é o código que está dentro dele (o "Pix copia e cola" do app do banco).
   Deixe os dois vazios para mostrar só a chave.
@@ -135,18 +135,18 @@ ajustar a janela para 1200×630 e tirar um print.)
 
 > O WhatsApp guarda a prévia em cache. Se trocou a imagem, teste com `?v=2` no fim do link.
 
-## 6. Convite com o nome de cada convidado
+## 6. Mandar o convite no WhatsApp
 
-Acrescente `?convidado=` ao link:
+O link é um só para todo mundo (sem nome de convidado): é só copiar e colar. Sugestão de mensagem:
 
 ```
-https://seu-convite.netlify.app/?convidado=Tia%20Maria
-https://seu-convite.netlify.app/?convidado=Vov%C3%B3%20Lurdes
+Você é nosso convidado(a) especial para o Chá Revelação da Antonella ou do Lucca! 🧸
+Domingo, 10 de janeiro, às 11h.
+Abra o convite aqui: https://charevelacaoantonellaoulucca.netlify.app/
 ```
 
-A capa e o topo do convite mostram "Tia Maria, convidamos você para o…", o nome já vem preenchido
-na confirmação e na escolha de presente: a pessoa só toca em **Confirmar presença** → **Confirmar**. (`%20` = espaço. O WhatsApp normalmente aceita o link com espaço e
-acento direto também.)
+Cada pessoa digita o próprio nome ao confirmar presença ou escolher um presente (o celular guarda o nome
+para as próximas vezes).
 
 ## 7. Depois do chá: revelação 🎉
 

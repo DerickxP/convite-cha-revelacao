@@ -11,6 +11,8 @@ window.CONVITE = {
   nomes: { menina: 'Antonella', menino: 'Lucca' },
 
   titulo: 'Chá Revelação',
+  // Frase acima do título, na capa e no topo (a mesma para todos os convidados)
+  convidamos: 'Convidamos você para o',
   // Recadinho na tela principal (escrito como se fosse o bebê falando)
   mensagem: 'Papai e Mamãe estão muito felizes com a minha chegada e querem compartilhar esse momento com você!',
 
@@ -94,9 +96,9 @@ window.CONVITE = {
 
   // Música de fundo: coloque um .mp3 em assets/ e informe o caminho. '' = sem música.
   // Começa a tocar quando a pessoa abre o envelope; há um botão para pausar.
-  musica: 'assets/musica.mp3',
-  // Crédito obrigatório da música (licença CC BY 4.0). '' se usar outra música sem essa exigência.
-  musicaCredito: '"Teddy Bear Waltz", Kevin MacLeod (incompetech.com) · CC BY 4.0',
+  musica: 'assets/musica-anunciacao.mp3',
+  // Crédito da música, mostrado no rodapé da tela inicial ('' para ocultar).
+  musicaCredito: '"Anunciação" · Mariana Nolasco',
 
   // URL do Google Apps Script (ver README). Vazio = MODO DEMONSTRAÇÃO
   // (as respostas ficam só no navegador, para testar).
