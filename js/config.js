@@ -45,8 +45,8 @@ window.CONVITE = {
     'A revelação acontece às 11h, não se atrase!',
   ],
 
-  // WhatsApp dos papais: só números, com 55 + DDD
-  whatsapp: '5511999999999',
+  // WhatsApp dos papais: só números, com 55 + DDD ('' = sem botão de WhatsApp)
+  whatsapp: '',
 
   // ---------- Pix ----------
   pix: {
