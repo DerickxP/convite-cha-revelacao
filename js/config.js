@@ -102,7 +102,7 @@ window.CONVITE = {
 
   // URL do Google Apps Script (ver README). Vazio = MODO DEMONSTRAÇÃO
   // (as respostas ficam só no navegador, para testar).
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbzd6WhKmWejjLmKzReqNgY0hniKZoCFGuYZXSRiwCWki92WMwivmjUk73MEd3guw-Ec/exec',
 
   // Depois do chá: coloque 'menino' ou 'menina' para o convite mostrar a revelação.
   revelacao: '',
