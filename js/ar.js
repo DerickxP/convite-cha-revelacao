@@ -650,7 +650,7 @@ async function montarCena(g) {
   }
   if (!revelado) {
     textos.ou = planoTexto(tex, $('#cab-ou').textContent || 'ou', { familia: 'Parisienne', tam: 49, cor: '#7a6756', fundo: 'rgba(251,248,242,.82)' });
-    colocar(textos.ou, X(652) + textos.ou.userData.largura / 2, Y(452), 0.2);
+    colocar(textos.ou, X(622) + textos.ou.userData.largura / 2, Y(432), 0.2);
   }
   if (nomeMenino && !nomeMenino.classList.contains('oculto')) {
     textos.menino = planoTexto(tex, nomeMenino.textContent, nomeOpts());
