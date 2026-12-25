@@ -99,7 +99,7 @@ body.tela-inicio .convite::before, body.tela-inicio .convite::after { flex: 0 0 
   position: absolute;
   left: 0; right: 0; top: 150px;
   margin: 0;
-  padding: 0 max(16px, calc(50% - 150px)); /* nomes mais para fora em telas estreitas */
+  padding: 0 max(12px, calc(50% - 162px)); /* nomes mais para fora em telas estreitas */
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -110,7 +110,7 @@ body.tela-inicio .convite::before, body.tela-inicio .convite::after { flex: 0 0 
 }
 .cab-ou {
   position: absolute;
-  left: calc(50% + 26px); top: -6px;
+  left: calc(50% + 24px); top: -10px;
   padding: 0 4px;
   border-radius: 8px;
   background: rgba(251, 248, 242, 0.75);
@@ -683,7 +683,8 @@ body.entrando #tela-inicio > :nth-child(7) { animation-delay: 0.44s; }
 }
 
 @media (max-width: 359px) {
-  .cab-nomes { font-size: 1.55rem; }
+  .cab-nomes { font-size: 1.42rem; }
+  .cab-ou { left: calc(50% + 22px); top: -15px; font-size: 1.1rem; }
   .cab-baby { font-size: 3.8rem; }
   .icone-bola { width: 54px; height: 54px; }
   .icone-rotulo { font-size: 0.6rem; }
