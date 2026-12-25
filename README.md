@@ -8,12 +8,12 @@ Convite interativo em formato de site (um link para mandar no WhatsApp), com:
 - **Local** com mapa, botões do Google Maps e Waze, e **adicionar à agenda** (Google e iPhone)
 - **Dica de traje** (azul ou rosa, conforme o palpite)
 - **Palpite "Time Menino × Time Menina"** com placar ao vivo
-- **Tela principal com 5 ícones**: Confirmar Presença, Localização, Sugestões de Presentes, Palpite e Informações. Cada um abre uma tela própria com botão "Voltar"
+- **Tela principal com 4 ícones**: Confirmar Presença, Localização, Palpite e Informações (há um quinto, Sugestões de Presentes, hoje desligado em `secoes.presentes`). Cada um abre uma tela própria com botão "Voltar"
 - **Confirmar presença em 2 toques** (nome + quantas pessoas)
 - **Recadinho opcional** para os papais, depois de confirmar
-- **Lista de presentes com reserva**: quando alguém escolhe, o item é marcado e não se repete
-- **Fralda pela inicial do nome**
-- **Pix** com botão de copiar a chave
+- **Lista de presentes com reserva** (desligada): quando alguém escolhe, o item é marcado e não se repete
+- **Pedido de fralda depois de confirmar**, com o tamanho pela inicial do nome (textos em `fraldas`, no config)
+- **Pix** com botão de copiar a chave (desligado; fica dentro da tela de presentes)
 - **Mural de recadinhos**
 - **Modo revelação**: depois do chá, o convite passa a mostrar "É menina! 💗" com confete
 

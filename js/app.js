@@ -314,13 +314,16 @@
   // ------------------------------------------------------------------------
   // Navegação entre telas (capa → início → subtelas)
   // ------------------------------------------------------------------------
+  // Tela desligada em secoes (ex.: link antigo com #presentes) cai na tela inicial
+  function telaDisponivel(nome) { return TELAS.includes(nome) && secaoAtiva(nome); }
+
   function telaDoHash() {
     const h = location.hash.replace('#', '');
-    return TELAS.includes(h) && h !== 'capa' ? h : 'inicio';
+    return telaDisponivel(h) && h !== 'capa' ? h : 'inicio';
   }
 
   function mostrarTela(nome) {
-    if (!TELAS.includes(nome)) nome = 'inicio';
+    if (!telaDisponivel(nome)) nome = 'inicio';
     document.body.classList.toggle('tela-inicio', nome === 'inicio');
     for (const t of $$('.tela')) {
       const mostrar = t.dataset.tela === nome;
@@ -366,8 +369,8 @@
     const hash = location.hash.replace('#', '');
     if (TELAS.includes(hash) && hash !== 'capa') {
       document.body.classList.remove('na-capa');
-      history.replaceState({ app: true }, '', '#' + hash);
-      mostrarTela(hash);
+      history.replaceState({ app: true }, '', '#' + telaDoHash());
+      mostrarTela(telaDoHash());
     } else {
       $('#envelope').addEventListener('click', abrirEnvelope, { once: true });
     }
@@ -630,6 +633,18 @@
     return t ? `Sua fralda: tamanho ${t}` : '';
   }
 
+  // Pedido de fralda que aparece para quem confirmou, com o tamanho pela inicial do nome
+  function renderFraldaPedido(nome) {
+    const f = C.fraldas || {};
+    const t = nome ? tamanhoFralda(nome) : '';
+    const mostrar = !!nome && secaoAtiva('fraldas') && !!f.pedido;
+    $('#fralda-pedido').hidden = !mostrar;
+    if (!mostrar) return;
+    $('#fralda-pedido-texto').textContent = f.pedido;
+    $('#fralda-pedido-tamanho').textContent = t ? `Tamanho ${t}` : '';
+    $('#fralda-pedido-carinho').textContent = f.carinho || '';
+  }
+
   function atualizarPresenca() {
     const salvo = local.get('meu-rsvp', null);
     for (const b of $$('[data-recado]')) {
@@ -648,8 +663,9 @@
       : 'Resposta enviada';
     const pessoas = (salvo.adultos || 0) + (salvo.criancas || 0);
     $('#resposta-info').textContent = vai
-      ? [pessoas === 1 ? '1 pessoa' : `${pessoas} pessoas`, textoFralda(salvo.nome)].filter(Boolean).join(' · ')
+      ? (pessoas === 1 ? '1 pessoa' : `${pessoas} pessoas`)
       : 'Obrigado por avisar! Vamos sentir sua falta.';
+    renderFraldaPedido(vai ? salvo.nome : '');
   }
 
   function abrirRsvp(modo) {
@@ -740,7 +756,7 @@
           if (modo === 'sim') {
             confete();
             toast(`Presença confirmada! Te esperamos, ${primeiroNome(dados.nome)} 🎉`);
-            // Confirmou? Já leva para a lista de presentes (o confete continua caindo por cima).
+            // Confirmou? Se a lista de presentes estiver ligada, já leva para ela (o confete continua caindo por cima).
             if (secaoAtiva('presentes')) setTimeout(() => irPara('presentes'), 1200);
           } else if (modo === 'recado') {
             toast('Recadinho enviado! Os papais vão amar 💕');

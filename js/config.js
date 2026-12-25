@@ -43,6 +43,7 @@ window.CONVITE = {
   informacoes: [
     'Venha de branco, bege ou off white.',
     'A revelação acontece às 11h, não se atrase!',
+    'Se puder, traga um pacote de fraldas. Ao confirmar presença, você descobre o tamanho.',
   ],
 
   // WhatsApp dos papais: só números, com 55 + DDD ('' = sem botão de WhatsApp)
@@ -61,7 +62,11 @@ window.CONVITE = {
   },
 
   // ---------- Fraldas pela inicial do nome ----------
+  // Depois de confirmar presença, a pessoa vê o pedido com o tamanho calculado pelo nome dela.
   fraldas: {
+    pedido: 'Se puder, traga um pacote de fraldas',
+    carinho: 'Sua presença já é o nosso maior presente 💕',
+    // texto e tabela completa: só aparecem na tela de presentes, se ela estiver ligada
     texto: 'Se puder, traga também um pacote de fraldas. O tamanho vai pela inicial do seu nome:',
     tabela: [
       { de: 'A', ate: 'F', tamanho: 'P' },
@@ -111,12 +116,12 @@ window.CONVITE = {
   secoes: {
     presenca: true, // botão "Confirmar presença"
     local: true, // botão "Localização"
-    presentes: true, // botão "Sugestões de presentes"
+    presentes: false, // botão "Sugestões de presentes" (desligado: os mimos ficam para o chá de fraldas)
     palpite: true, // botão "Menino ou menina?"
     info: true, // botão "Informações importantes"
     contagem: true, // contagem regressiva (dentro de Informações)
-    fraldas: true, // fralda pela inicial (dentro de Presentes)
-    pix: true, // Pix (dentro de Presentes)
+    fraldas: true, // pedido de fralda depois de confirmar presença
+    pix: false, // Pix (dentro de Presentes)
     recados: true, // mural de recados (dentro de Presença)
   },
 };
