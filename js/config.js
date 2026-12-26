@@ -8,7 +8,7 @@ window.CONVITE = {
 
   // Nomes pensados para o bebê (aparecem como "Alice ou Théo" no topo).
   // Deixe '' nos dois para mostrar "Menina ou Menino".
-  nomes: { menina: 'Antonella', menino: 'Bernardo' },
+  nomes: { menina: 'Antonella', menino: 'Benjamin' },
 
   titulo: 'Chá Revelação',
   // Frase acima do título, na capa e no topo (a mesma para todos os convidados)

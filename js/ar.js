@@ -13,7 +13,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 
-const VERSAO = '20261225';
+const VERSAO = '20261226';
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
 const C = window.CONVITE || {};

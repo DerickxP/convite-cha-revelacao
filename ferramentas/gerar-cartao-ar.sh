@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-SITE="${SITE:-https://charevelacaoantonellaoubernardo.netlify.app/ar}"
+SITE="${SITE:-https://charevelacaoantonellaoubenjamin.netlify.app/ar}"
 
 python3 - "$SITE" <<'EOF'
 import sys

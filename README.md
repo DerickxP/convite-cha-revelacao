@@ -96,8 +96,8 @@ quem escolheu cada presente aparecem **só na planilha**.
 
 ## 4. Publicar (de graça)
 
-> **Este convite está publicado em <https://charevelacaoantonellaoubernardo.netlify.app/>** (Netlify, site
-> `charevelacaoantonellaoubernardo`). Para publicar uma mudança: `netlify deploy --prod --dir .` dentro da pasta
+> **Este convite está publicado em <https://charevelacaoantonellaoubenjamin.netlify.app/>** (Netlify, site
+> `charevelacaoantonellaoubenjamin`). Para publicar uma mudança: `netlify deploy --prod --dir .` dentro da pasta
 > (precisa da Netlify CLI logada). O repositório GitHub `DerickxP/convite-cha-revelacao` guarda o código e o
 > endereço antigo do GitHub Pages redireciona para o oficial.
 
@@ -140,9 +140,9 @@ ajustar a janela para 1200×630 e tirar um print.)
 O link é um só para todo mundo (sem nome de convidado): é só copiar e colar. Sugestão de mensagem:
 
 ```
-Você é nosso convidado(a) especial para o Chá Revelação da Antonella ou do Bernardo! 🧸
+Você é nosso convidado(a) especial para o Chá Revelação da Antonella ou do Benjamin! 🧸
 Domingo, 10 de janeiro, às 11h.
-Abra o convite aqui: https://charevelacaoantonellaoubernardo.netlify.app/
+Abra o convite aqui: https://charevelacaoantonellaoubenjamin.netlify.app/
 ```
 
 Cada pessoa digita o próprio nome ao confirmar presença ou escolher um presente (o celular guarda o nome
